@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Text candidates</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src https://uzypsvosoynodvvmvvie.supabase.co;form-action 'none';base-uri 'none'">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f4f5f8;color:#1f2533;font:17px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}[hidden]{display:none!important}
+header{background:#3d4457;color:#fff;padding:20px 18px 16px;position:sticky;top:0;z-index:2}header h1{font-size:22px;margin:0}header p{margin:4px 0 0;font-size:15px;color:#dfe2ec}
+main{max-width:620px;margin:0 auto;padding:14px 14px 60px}.tb{display:flex;gap:8px;margin-bottom:12px}.tb button{flex:1}
+button,.b{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid #c9cedd;background:#fff;color:#1f2533;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.b.go{background:#fca510;border-color:#fca510}.on{background:#3d4457!important;color:#fff!important;border-color:#3d4457!important}
+.c{background:#fff;border:1px solid #dde0ea;border-radius:12px;padding:14px 16px;margin-bottom:10px}.c b{font-size:18px}.c small{display:block;color:#59607a;font-size:15px}.c .r{display:flex;gap:10px;margin-top:12px}.c .r>*{flex:1}.c .q{margin:12px 0 0;font-weight:600}
+input{width:100%;font:17px inherit;padding:13px;border:1px solid #c9cedd;border-radius:10px;margin:6px 0 14px;background:#fff;color:#1f2533}label{font-weight:600}.er{color:#b3261e;min-height:1.4em}details{background:#fff;border:1px solid #dde0ea;border-radius:12px;padding:12px 16px;margin-bottom:12px}summary{font-weight:600;cursor:pointer}details p{margin:10px 0 0}
+</style></head><body>
+<header><h1>Text candidates</h1><p id="ct">02 - Singapore Rigs</p></header>
+<main><form id="lg" hidden><label for="e">Work email</label><input id="e" name="e" type="email" autocomplete="username" required><label for="p">Password</label><input id="p" name="p" type="password" autocomplete="current-password" required><p class="er" id="er" role="alert"></p><button class="b go" style="width:100%">Sign in</button></form>
+<p id="wt" hidden>Loading…</p><div id="ap" hidden><div class="tb"><button type="button" id="t0"></button><button type="button" id="t1"></button></div><details><summary>See the message</summary><p id="ms"></p></details><p class="er" id="e2" role="alert" style="margin:0 0 8px;min-height:0"></p><div id="ls"></div></div></main>
+<script>
+(()=>{const U='https://uzypsvosoynodvvmvvie.supabase.co',K='sb_publishable_j5_23HSfxR3TGZUxxvR9RA_eX35xXdz',$=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k)||'';v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch(e){return''}};
+let T=ss('rpT'),A=ss('txA'),P={},B={},N={},now=null,tab=0,busy=false;
+const rpc=async(f,b)=>{const r=await fetch(U+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}),x=await r.text(),j=x?JSON.parse(x):null;if(!r.ok)throw Error(j?.message||'');return j};
+const msg=n=>`Hi ${n}, Michael Court from WTS Energy here (EA Licence 26S3379). I messaged you on LinkedIn about new build jack-up rig jobs: tax-free, 4-day week, housing and flights. Interviews in Singapore 15-17 Jan. Interested? Email your CV to michael.court@wtsenergy.com. If not, tell me and I won't text again.`;
+const sg=x=>String(x.zph||'').split(' / ').find(v=>v.startsWith('+65')),ok=x=>!!(sg(x)&&x.zfn&&!x.reply&&!x.cv&&!x.sent&&!x.rejected&&!x.offer),day=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-')};
+const names=i=>N[i]||{n:'',p:''},by=(a,b)=>names(a).n.localeCompare(names(b).n);
+const draw=()=>{const to=Object.keys(P).filter(i=>P[i]&&ok(P[i])&&!P[i].txt).sort(by),dn=Object.keys(P).filter(i=>P[i]?.txt).sort((a,b)=>P[b].txt.localeCompare(P[a].txt)||by(a,b)),td=dn.filter(i=>P[i].txt===day()).length;
+ $('ct').textContent=`02 - Singapore Rigs · ${td} texted today`;$('t0').textContent=`To text (${to.length})`;$('t1').textContent=`Texted (${dn.length})`;$('t0').className=tab?'':'on';$('t1').className=tab?'on':'';$('ms').textContent=msg('[first name]');
+ $('ls').innerHTML=(tab?dn:to).map(i=>{const x=P[i],n=names(i),h=`<b>${esc(n.n)}</b><small>${esc(n.p)}</small><small>${esc(sg(x)||'')}</small>`;
+  if(tab)return`<div class="c">${h}<div class="r"><small>Texted ${esc(x.txt.split('-').reverse().join('/'))}</small><button type="button" data-u="${i}">Undo</button></div></div>`;
+  return`<div class="c">${h}<div class="r"><a class="b go" data-g="${i}" href="sms:${sg(x).replace(/ /g,'')}?&body=${encodeURIComponent(msg(x.zfn))}">Text ${esc(x.zfn)}</a></div>${A===i?`<p class="q">Did you send it?</p><div class="r"><button type="button" class="on" data-y="${i}">Yes, sent</button><button type="button" data-n="1">No</button></div>`:''}</div>`}).join('')||`<p>${tab?'Nobody texted yet.':'Everyone has been texted.'}</p>`};
+const sync=async()=>{const r=await rpc('rp_sync',{t:T,since:now});if(r.me.role!=='admin'){$('wt').hidden=false;$('wt').textContent='This page is for Michael only.';$('ap').hidden=true;return false}for(const[c,i,d]of r.docs){if(c==='pipe')P[i]=d;else if(c==='people')for(const x of d?.rows||[])N[x.id]={n:x.n,p:x.p}}now=r.now;return true};
+const out=()=>{T='';ss('rpT','');$('ap').hidden=$('wt').hidden=true;$('lg').hidden=false};
+const start=async()=>{$('lg').hidden=true;$('wt').hidden=false;$('wt').textContent='Loading…';try{if(!await sync())return;$('wt').hidden=true;$('ap').hidden=false;draw()}catch(e){if(e.message==='signin')out();else $('wt').textContent='Could not load. Check your connection and refresh the page.'}};
+const save=async(i,s,d)=>{if(busy)return;busy=true;$('e2').textContent='';try{P[i]=await rpc('rp_put',{t:T,c:'pipe',i,s,d});if(A===i){A='';ss('txA','')}}catch(e){if(e.message==='signin')out();else $('e2').textContent='Not saved. Please try again.'}busy=false;draw()};
+$('ls').onclick=e=>{const b=e.target.closest('[data-g],[data-y],[data-n],[data-u]');if(!b)return;const d=b.dataset;if(d.g){A=d.g;ss('txA',A);setTimeout(draw,600)}else if(d.y)save(d.y,{txt:day()},[]);else if(d.u)save(d.u,{},['txt']);else{A='';ss('txA','');draw()}};
+$('t0').onclick=()=>{tab=0;draw()};$('t1').onclick=()=>{tab=1;draw()};
+$('lg').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');$('er').textContent='';b.disabled=true;try{const r=await rpc('rp_login',{p_email:$('e').value.trim(),p_pw:$('p').value});if(r.t){T=r.t;ss('rpT',T);$('p').value='';now=null;await start()}else $('er').textContent=r.err==='locked'?'Too many tries. Please wait 15 minutes and try again.':r.first?'Please sign in to the portal first to create your password.':'That email or password is not right.'}catch(x){$('er').textContent='Could not connect. Please try again.'}b.disabled=false};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T&&!$('ap').hidden)sync().then(o=>o&&draw()).catch(e=>e.message==='signin'&&out())});
+T?start():$('lg').hidden=false;
+})();
+</script></body></html>
